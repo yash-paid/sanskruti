@@ -594,6 +594,80 @@ section h2::after {
   display: block;
 }
 
+/* UIDAI Verification Button */
+.aadhar-verify-action {
+  margin-top: 1.25rem;
+}
+
+.uidai-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #047857 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 12px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.uidai-verify-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: rgba(110, 231, 183, 0.8);
+}
+
+.uidai-verify-btn .uidai-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.uidai-verify-btn .uidai-btn-text {
+  text-align: left;
+  flex: 1;
+}
+
+.uidai-verify-btn .uidai-btn-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+}
+
+.uidai-verify-btn .uidai-btn-text small {
+  display: block;
+  font-size: 0.76rem;
+  opacity: 0.92;
+  margin-top: 2px;
+  color: #e6fffa;
+}
+
+.uidai-verify-btn .uidai-btn-arrow {
+  display: flex;
+  align-items: center;
+  opacity: 0.85;
+  transition: transform 0.2s ease;
+}
+
+.uidai-verify-btn:hover .uidai-btn-arrow {
+  transform: translateX(3px) translateY(-1px);
+  opacity: 1;
+}
+
 /* Comments Section Styles */
 .comments-section {
   max-width: 850px;
