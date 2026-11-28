@@ -38,6 +38,7 @@ const syncList = [
   { src: path.join(rootDir, 'connect', 'public', 'assets', 'profiles'), dest: path.join(publicDir, 'assets', 'profiles') },
   { src: path.join(rootDir, 'connect', 'public', 'default-avatars'), dest: path.join(publicDir, 'connect', 'default-avatars') },
   { src: path.join(rootDir, 'connect', 'public', 'default-avatars'), dest: path.join(publicDir, 'default-avatars') },
+  { src: path.join(rootDir, 'payment-status.html'), dest: path.join(publicDir, 'payment-status.html') },
 ];
 
 for (const item of syncList) {
@@ -58,6 +59,16 @@ const redirectsContent = `# ====================================================
 # 0. SECURITY
 /BACKUP_*                                 /404                                      404!
 /backup_*                                 /404                                      404!
+
+# 0.1 NETLIFY FUNCTIONS TO NEXT.JS API BRIDGE
+/.netlify/functions/payu-response         /api/payu-response                        200!
+/.netlify/functions/payu-initiate         /api/payu-initiate                        200!
+/.netlify/functions/payu-verify           /api/payu-verify                          200!
+/.netlify/functions/connect-user          /api/connect-user                         200!
+/.netlify/functions/connect-payu-initiate /api/connect-payu-initiate                200!
+/.netlify/functions/connect-auth-phone    /api/connect-auth-phone                   200!
+/.netlify/functions/active-offer          /api/active-offer                         200!
+/.netlify/functions/*                     /api/:splat                               200!
 
 # 1. CONNECT PLATFORM (SPA)
 /connect/assets/*                         /connect/assets/:splat                    200!

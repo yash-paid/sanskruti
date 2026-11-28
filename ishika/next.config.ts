@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      { source: '/.netlify/functions/:path*', destination: '/api/:path*' },
       { source: '/connect', destination: '/connect/index.html' },
       { source: '/connect/', destination: '/connect/index.html' },
       { source: '/connect/:path*', destination: '/connect/index.html' },

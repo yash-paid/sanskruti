@@ -41,6 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 # Legacy synced platforms (copied automatically during build)
+/public/payment-status.html
+!/public/payment-status.html
 /public/service-meet/*
 !/public/service-meet/index.html
 !/public/service-meet/payment-status.html

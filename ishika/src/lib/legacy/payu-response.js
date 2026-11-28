@@ -10,8 +10,10 @@ exports.handler = async (event, context) => {
     rawBody = Buffer.from(rawBody, 'base64').toString('utf-8');
   }
 
-  // Parse Form URL-encoded parameters from PayU
-  const params = Object.fromEntries(new URLSearchParams(rawBody));
+  // Parse Form URL-encoded parameters from PayU or query parameters from GET requests
+  const bodyParams = Object.fromEntries(new URLSearchParams(rawBody));
+  const queryParams = event.queryStringParameters || {};
+  const params = { ...queryParams, ...bodyParams };
   const config = getPayUConfig();
 
   const {

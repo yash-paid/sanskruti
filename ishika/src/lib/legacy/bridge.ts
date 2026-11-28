@@ -13,7 +13,21 @@ export async function runNetlifyHandler(handler: any, req: NextRequest) {
     let body = '';
     if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
       try {
-        body = await req.text();
+        const contentType = req.headers.get('content-type') || '';
+        if (contentType.includes('application/x-www-form-urlencoded') || contentType.includes('multipart/form-data')) {
+          try {
+            const formData = await req.formData();
+            const formParams: Record<string, string> = {};
+            formData.forEach((val, key) => {
+              formParams[key] = String(val);
+            });
+            body = new URLSearchParams(formParams).toString();
+          } catch {
+            body = await req.text();
+          }
+        } else {
+          body = await req.text();
+        }
       } catch {}
     }
 
