@@ -1314,70 +1314,7 @@ export default function App() {
 
           const activeUid = currentUid || pendingUid || localStorage.getItem('connect_last_auth_uid') || auth.currentUser?.uid || getStoredPhoneUser()?.uid || '';
 
-          // ── INSTANT SYNCHRONOUS COIN CREDIT ON RETURN ──
-          if (!isVipPurchase) {
-            let coinsToAdd = urlCoins || pendingPack?.coins || COIN_MAP[pendingPack?.id];
-            if (!coinsToAdd) {
-              if (urlAmount === 19) coinsToAdd = 50;
-              else if (urlAmount === 49) coinsToAdd = 160;
-              else if (urlAmount === 99) coinsToAdd = 400;
-              else if (urlAmount === 149) coinsToAdd = 880;
-              else if (urlAmount === 199) coinsToAdd = 1250;
-              else if (urlAmount === 499) coinsToAdd = 2400;
-              else if (urlAmount === 999) coinsToAdd = 5000;
-              else if (urlAmount === 1999) coinsToAdd = 11000;
-              else if (urlAmount === 4999) coinsToAdd = 30000;
-              else if (urlAmount === 9999) coinsToAdd = 66000;
-              else if (urlAmount === 14999) coinsToAdd = 100000;
-              else if (urlAmount === 29999) coinsToAdd = 200000;
-              else coinsToAdd = 50;
-            }
-
-            const cleanPackId = String(pendingPack?.id || (urlAmount === 19 ? 'pack-19' : urlAmount === 49 ? 'pack-49' : 'pack-19')).replace(/^connect-/, '');
-            if (cleanPackId) {
-              markPackAsPurchased(cleanPackId, activeUid);
-            }
-
-            const currentBase = Math.max(coinsRef.current || 0, parseInt(localStorage.getItem('connect_last_known_balance') || '0', 10));
-            const nextBalance = currentBase + coinsToAdd;
-            setCoins(nextBalance);
-            coinsRef.current = nextBalance;
-            try {
-              localStorage.setItem('connect_last_known_balance', String(nextBalance));
-              if (activeUid) {
-                localStorage.setItem(`connect_coins_${activeUid}`, String(nextBalance));
-              }
-            } catch (e) {}
-
-            if (activeUid) {
-              recordLocalTransaction(activeUid, {
-                id: `TXN-PAYU-${txnid}`,
-                type: 'purchase',
-                title: `Coins Recharged - ${coinsToAdd} Coins (₹${urlAmount || 19})`,
-                amount: coinsToAdd,
-                coins: coinsToAdd,
-                isCredit: true,
-                balanceAfter: nextBalance,
-                status: 'Completed',
-                date: 'Today',
-                timestamp: new Date().toISOString(),
-                metadata: { txnid, amount: urlAmount, packId: cleanPackId },
-              });
-            }
-
-            try {
-              localStorage.removeItem('connect_pending_recharge_pack');
-              localStorage.removeItem('connect_pending_recharge_uid');
-              const pendingExpert = localStorage.getItem('connect_pending_call_expert');
-              if (pendingExpert) {
-                const expertObj = JSON.parse(pendingExpert);
-                setAutoStartExpert(expertObj);
-                localStorage.removeItem('connect_pending_call_expert');
-              }
-            } catch (e) {}
-
-            showToast(`🎉 Payment Success! Added ${coinsToAdd} Coins to your account!`);
-          }
+          showToast('⏳ Verifying payment confirmation with bank...');
 
           const verifyPayment = async () => {
             try {
@@ -1397,12 +1334,78 @@ export default function App() {
                   }
                 } catch (e) {}
               }
-              const isVerified = (data && data.success && data.verified) || (status === 'success');
+
+              // SECURE: Only trust cryptographically verified payments with a valid token
+              const isVerified = Boolean(token && data && data.success && data.verified);
               if (isVerified) {
                 const items = data?.items || data?.order?.items || [];
                 const item = items[0] || pendingPack || {};
                 const itemId = String(item.id || pendingPack?.id || '');
                 const orderAmount = Number(data?.order?.amount || item.price || pendingPack?.price || urlAmount) || 0;
+
+                if (!isVipPurchase) {
+                  let coinsToAdd = urlCoins || pendingPack?.coins || COIN_MAP[pendingPack?.id];
+                  if (!coinsToAdd) {
+                    if (orderAmount === 19) coinsToAdd = 50;
+                    else if (orderAmount === 49) coinsToAdd = 160;
+                    else if (orderAmount === 99) coinsToAdd = 400;
+                    else if (orderAmount === 149) coinsToAdd = 880;
+                    else if (orderAmount === 199) coinsToAdd = 1250;
+                    else if (orderAmount === 499) coinsToAdd = 2400;
+                    else if (orderAmount === 999) coinsToAdd = 5000;
+                    else if (orderAmount === 1999) coinsToAdd = 11000;
+                    else if (orderAmount === 4999) coinsToAdd = 30000;
+                    else if (orderAmount === 9999) coinsToAdd = 66000;
+                    else if (orderAmount === 14999) coinsToAdd = 100000;
+                    else if (orderAmount === 29999) coinsToAdd = 200000;
+                    else coinsToAdd = 50;
+                  }
+
+                  const cleanPackId = String(pendingPack?.id || (orderAmount === 19 ? 'pack-19' : orderAmount === 49 ? 'pack-49' : 'pack-19')).replace(/^connect-/, '');
+                  if (cleanPackId) {
+                    markPackAsPurchased(cleanPackId, activeUid);
+                  }
+
+                  const currentBase = Math.max(coinsRef.current || 0, parseInt(localStorage.getItem('connect_last_known_balance') || '0', 10));
+                  const nextBalance = currentBase + coinsToAdd;
+                  setCoins(nextBalance);
+                  coinsRef.current = nextBalance;
+                  try {
+                    localStorage.setItem('connect_last_known_balance', String(nextBalance));
+                    if (activeUid) {
+                      localStorage.setItem(`connect_coins_${activeUid}`, String(nextBalance));
+                    }
+                  } catch (e) {}
+
+                  if (activeUid) {
+                    recordLocalTransaction(activeUid, {
+                      id: `TXN-PAYU-${txnid}`,
+                      type: 'purchase',
+                      title: `Coins Recharged - ${coinsToAdd} Coins (₹${orderAmount || 19})`,
+                      amount: coinsToAdd,
+                      coins: coinsToAdd,
+                      isCredit: true,
+                      balanceAfter: nextBalance,
+                      status: 'Completed',
+                      date: 'Today',
+                      timestamp: new Date().toISOString(),
+                      metadata: { txnid, amount: orderAmount, packId: cleanPackId },
+                    });
+                  }
+
+                  try {
+                    localStorage.removeItem('connect_pending_recharge_pack');
+                    localStorage.removeItem('connect_pending_recharge_uid');
+                    const pendingExpert = localStorage.getItem('connect_pending_call_expert');
+                    if (pendingExpert) {
+                      const expertObj = JSON.parse(pendingExpert);
+                      setAutoStartExpert(expertObj);
+                      localStorage.removeItem('connect_pending_call_expert');
+                    }
+                  } catch (e) {}
+
+                  showToast(`🎉 Payment Confirmed! Added ${coinsToAdd} Coins to your account!`);
+                }
 
                 if (isVipPurchase) {
                   let planId = item.planId || urlPlan;

@@ -2017,64 +2017,84 @@ exports.handler = async (event, context) => {
       // Ensure user document exists in Firestore BEFORE starting the transaction
       await getOrCreateFirestoreUser(currentDb, effectiveUid, decodedToken);
 
-      const redeemResult = await currentDb.runTransaction(async (transaction) => {
-        const snap = await transaction.get(userDocRef);
-        const freshUserData = snap.exists ? snap.data() : {};
+      try {
+        const redeemResult = await currentDb.runTransaction(async (transaction) => {
+          const snap = await transaction.get(userDocRef);
+          const freshUserData = snap.exists ? snap.data() : {};
 
-        const currentCoins = freshUserData.wallet?.coins || 0;
-        const newBalance = currentCoins + coinsAwarded;
+          const redeemedCodes = Array.isArray(freshUserData.redeemedCodes) ? freshUserData.redeemedCodes : [];
+          if (redeemedCodes.includes(rawCode)) {
+            throw new Error('PROMO_ALREADY_REDEEMED');
+          }
 
-        const txnId = `TXN-PROMO-${Date.now().toString(36).toUpperCase()}`;
-        const ledgerEntry = {
-          id: txnId,
-          uid: effectiveUid,
-          type: 'promo_code',
-          title: promoTitle,
-          description: promoTitle,
-          coins: coinsAwarded,
-          amount: coinsAwarded,
-          isCredit: true,
-          balanceAfter: newBalance,
-          status: 'Completed',
-          date: getKolkataFormattedDateTime(),
-          timestamp: new Date().toISOString(),
-          metadata: { code: rawCode },
+          const currentCoins = freshUserData.wallet?.coins || 0;
+          const newBalance = currentCoins + coinsAwarded;
+
+          const txnId = `TXN-PROMO-${Date.now().toString(36).toUpperCase()}`;
+          const ledgerEntry = {
+            id: txnId,
+            uid: effectiveUid,
+            type: 'promo_code',
+            title: promoTitle,
+            description: promoTitle,
+            coins: coinsAwarded,
+            amount: coinsAwarded,
+            isCredit: true,
+            balanceAfter: newBalance,
+            status: 'Completed',
+            date: getKolkataFormattedDateTime(),
+            timestamp: new Date().toISOString(),
+            metadata: { code: rawCode },
+          };
+
+          const hasSubcoll = typeof userDocRef.collection === 'function';
+          const legacyLedger = Array.isArray(freshUserData.ledger) ? freshUserData.ledger : [];
+          const rootUpdates = {
+            'wallet.coins': newBalance,
+            'wallet.updatedAt': new Date().toISOString(),
+            'promoProtection.failedAttempts': 0,
+            'promoProtection.lockedUntilMs': null,
+            redeemedCodes: [...redeemedCodes, rawCode],
+            ledger: [ledgerEntry, ...legacyLedger].slice(0, 100),
+            updatedAt: new Date().toISOString(),
+          };
+
+          // Dual-write: wallet & latest ledger array on root document + immutable record in subcollection
+          if (hasSubcoll) {
+            const ledgerDocRef = userDocRef.collection('ledger').doc(txnId);
+            transaction.update(userDocRef, rootUpdates);
+            transaction.set(ledgerDocRef, ledgerEntry);
+          } else {
+            transaction.update(userDocRef, rootUpdates);
+          }
+
+          return { newBalance, txnId };
+        });
+
+        return {
+          statusCode: 200,
+          headers,
+          body: JSON.stringify({
+            success: true,
+            code: rawCode,
+            coinsAwarded,
+            newBalance: redeemResult.newBalance,
+            message: `🎉 Success! 500 Coins added to your wallet with code ${rawCode}!`,
+          }),
         };
-
-        const hasSubcoll = typeof userDocRef.collection === 'function';
-        const legacyLedger = Array.isArray(freshUserData.ledger) ? freshUserData.ledger : [];
-        const rootUpdates = {
-          'wallet.coins': newBalance,
-          'wallet.updatedAt': new Date().toISOString(),
-          'promoProtection.failedAttempts': 0,
-          'promoProtection.lockedUntilMs': null,
-          ledger: [ledgerEntry, ...legacyLedger].slice(0, 100),
-          updatedAt: new Date().toISOString(),
-        };
-
-        // Dual-write: wallet & latest ledger array on root document + immutable record in subcollection
-        if (hasSubcoll) {
-          const ledgerDocRef = userDocRef.collection('ledger').doc(txnId);
-          transaction.update(userDocRef, rootUpdates);
-          transaction.set(ledgerDocRef, ledgerEntry);
-        } else {
-          transaction.update(userDocRef, rootUpdates);
+      } catch (err) {
+        if (err.message === 'PROMO_ALREADY_REDEEMED') {
+          return {
+            statusCode: 400,
+            headers,
+            body: JSON.stringify({
+              error: `Promo code ${rawCode} has already been redeemed on this account.`,
+              code: 'promo/already-redeemed',
+            }),
+          };
         }
-
-        return { newBalance, txnId };
-      });
-
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({
-          success: true,
-          code: rawCode,
-          coinsAwarded,
-          newBalance: redeemResult.newBalance,
-          message: `🎉 Success! 500 Coins added to your wallet with code ${rawCode}!`,
-        }),
-      };
+        throw err;
+      }
     }
 
     // ─────────────────────────────────────────────────────────────
