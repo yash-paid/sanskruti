@@ -882,7 +882,7 @@
         else if (amount === '1' || amount === '60') mediaFolderUrl = '/service/5%20photos/';
 
         const defaultBtnLabel = isFullAlbum
-          ? '🔥 View & Download Full Album (20 Photos + 5 Videos) →'
+          ? '🔥 View & Download Full Album (Photos & Videos) →'
           : '📥 View & Download Your Photos / Videos Now →';
 
         actionButtons.innerHTML = `
@@ -913,7 +913,7 @@
           }
         } else if (isFullAlbum) {
           heading.textContent = 'Full Album Unlocked! 🎉';
-          desc.textContent = 'Aapka Full Private Album (20 Photos + 5 HD Videos) unlock ho gaya hai! Neeche diye gaye button par click karke sabhi exclusive photos & videos dekhein aur download karein.';
+          desc.textContent = 'Aapka Full Album Photos and Videos unlock ho gaya hai! Neeche diye gaye button par click karke sabhi exclusive photos & videos dekhein aur download karein.';
         } else {
           let vcType = null;
           if (amount === '199' && itemParam === 'service-vc-10') vcType = '10';
@@ -962,11 +962,11 @@
                   if (boughtItem.id === 'service-album-full') {
                     closeVcUpgradeModal();
                     heading.textContent = 'Full Album Unlocked! 🎉';
-                    desc.textContent = 'Aapka Full Private Album (20 Photos + 5 HD Videos) verify ho gaya hai! Niche button par click karke dekhein aur download karein.';
+                    desc.textContent = 'Aapka Full Album Photos and Videos verify ho gaya hai! Niche button par click karke dekhein aur download karein.';
                     const mediaBtn = document.getElementById('btnMediaAccess');
                     if (mediaBtn) {
                       mediaBtn.href = '/service/full-album/';
-                      mediaBtn.innerHTML = '🔥 View & Download Full Album (20 Photos + 5 Videos) →';
+                      mediaBtn.innerHTML = '🔥 View & Download Full Album (Photos & Videos) →';
                       mediaBtn.style.display = 'inline-flex';
                     }
                   } else if (FOLDER_MAP[boughtItem.id]) {

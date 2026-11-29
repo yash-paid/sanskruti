@@ -149,7 +149,7 @@ const SERVICES = {
   'service-pic-10':   { id: 'service-pic-10',   title: '10 Exclusive Photos Package',         price: 100,  category: 'service' },
   'service-combo-1':  { id: 'service-combo-1',  title: '5 Photos + 3 Videos Package',         price: 120,  category: 'service' },
   'service-vid-5':    { id: 'service-vid-5',    title: '5 Exclusive Videos Package',          price: 150,  category: 'service' },
-  'service-album-full': { id: 'service-album-full', title: 'Full Album (20 Private Pics + 5 HD Videos)', price: 199, category: 'service' },
+  'service-album-full': { id: 'service-album-full', title: 'Full Album Photos and Videos', price: 199, category: 'service' },
   'service-chat-30':  { id: 'service-chat-30',  title: '30 Minutes Chat Session',             price: 150,  category: 'service' },
   'service-chat-60':  { id: 'service-chat-60',  title: '60 Minutes Chat Session',             price: 250,  category: 'service' },
   'service-vc-10':    { id: 'service-vc-10',    title: '10 Minutes Video Call Session',       price: 199,  category: 'service' },
