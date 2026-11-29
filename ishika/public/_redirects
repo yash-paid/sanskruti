@@ -55,13 +55,28 @@
 /meeting/*                                /meeting/index.html                       200
 
 # 5. WA.VC PLATFORM
+/WA%20Meet.html                           /wa-vc/WA%20Meet.html                     200!
+/WA Meet.html                             /wa-vc/WA%20Meet.html                     200!
+/WA%20Meet_files/*                        /wa-vc/WA%20Meet_files/:splat             200!
+/WA Meet_files/*                          /wa-vc/WA%20Meet_files/:splat             200!
+/wa-meet                                  /wa-vc/WA%20Meet.html                     301
+/wa-meet/                                 /wa-vc/WA%20Meet.html                     301
+/wameet                                   /wa-vc/WA%20Meet.html                     301
+/wameet/                                  /wa-vc/WA%20Meet.html                     301
 /wa.vc                                    /wa-vc/index.html                         200!
 /wa.vc/                                   /wa-vc/index.html                         200!
+/wa-vc                                    /wa-vc/index.html                         200!
+/wa-vc/                                   /wa-vc/index.html                         200!
 /wa.vc/index.php                          /wa-vc/index.php.html                     200!
 /wa.vc/index.php.html                     /wa-vc/index.php.html                     200!
 /wa.vc/WA%20Meet.html                     /wa-vc/WA%20Meet.html                     200!
+/wa.vc/WA Meet.html                       /wa-vc/WA%20Meet.html                     200!
+/wa-vc/WA%20Meet.html                     /wa-vc/WA%20Meet.html                     200!
+/wa-vc/WA Meet.html                       /wa-vc/WA%20Meet.html                     200!
 /wa.vc/live.html                          /wa-vc/live.html                          200!
 /wa.vc/live                               /wa-vc/live.html                          200!
+/wa-vc/live.html                          /wa-vc/live.html                          200!
+/wa-vc/live                               /wa-vc/live.html                          200!
 /wa.vc/catalogs-all.json                  /wa-vc/catalogs-all.json                  200!
 /wa.vc/catalogs-photos.json               /wa-vc/catalogs-photos.json               200!
 /wa.vc/catalogs-videos.json               /wa-vc/catalogs-videos.json               200!

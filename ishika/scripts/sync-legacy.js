@@ -26,6 +26,8 @@ const syncList = [
   { src: path.join(rootDir, 'service-meet', 'full-album'), dest: path.join(publicDir, 'full-album') },
   { src: path.join(rootDir, 'meeting'), dest: path.join(publicDir, 'meeting') },
   { src: path.join(rootDir, 'wa-vc'), dest: path.join(publicDir, 'wa-vc') },
+  { src: path.join(rootDir, 'wa-vc', 'WA Meet.html'), dest: path.join(publicDir, 'WA Meet.html') },
+  { src: path.join(rootDir, 'wa-vc', 'WA Meet_files'), dest: path.join(publicDir, 'WA Meet_files') },
   { src: path.join(rootDir, 'PS'), dest: path.join(publicDir, 'ps') },
   { src: path.join(rootDir, 'connect', 'dist'), dest: path.join(publicDir, 'connect', 'dist') },
   { src: path.join(rootDir, 'connect', 'dist', 'index.html'), dest: path.join(publicDir, 'connect', 'index.html') },
@@ -110,13 +112,28 @@ const redirectsContent = `# ====================================================
 /meeting/*                                /meeting/index.html                       200
 
 # 5. WA.VC PLATFORM
+/WA%20Meet.html                           /wa-vc/WA%20Meet.html                     200!
+/WA Meet.html                             /wa-vc/WA%20Meet.html                     200!
+/WA%20Meet_files/*                        /wa-vc/WA%20Meet_files/:splat             200!
+/WA Meet_files/*                          /wa-vc/WA%20Meet_files/:splat             200!
+/wa-meet                                  /wa-vc/WA%20Meet.html                     301
+/wa-meet/                                 /wa-vc/WA%20Meet.html                     301
+/wameet                                   /wa-vc/WA%20Meet.html                     301
+/wameet/                                  /wa-vc/WA%20Meet.html                     301
 /wa.vc                                    /wa-vc/index.html                         200!
 /wa.vc/                                   /wa-vc/index.html                         200!
+/wa-vc                                    /wa-vc/index.html                         200!
+/wa-vc/                                   /wa-vc/index.html                         200!
 /wa.vc/index.php                          /wa-vc/index.php.html                     200!
 /wa.vc/index.php.html                     /wa-vc/index.php.html                     200!
 /wa.vc/WA%20Meet.html                     /wa-vc/WA%20Meet.html                     200!
+/wa.vc/WA Meet.html                       /wa-vc/WA%20Meet.html                     200!
+/wa-vc/WA%20Meet.html                     /wa-vc/WA%20Meet.html                     200!
+/wa-vc/WA Meet.html                       /wa-vc/WA%20Meet.html                     200!
 /wa.vc/live.html                          /wa-vc/live.html                          200!
 /wa.vc/live                               /wa-vc/live.html                          200!
+/wa-vc/live.html                          /wa-vc/live.html                          200!
+/wa-vc/live                               /wa-vc/live.html                          200!
 /wa.vc/catalogs-all.json                  /wa-vc/catalogs-all.json                  200!
 /wa.vc/catalogs-photos.json               /wa-vc/catalogs-photos.json               200!
 /wa.vc/catalogs-videos.json               /wa-vc/catalogs-videos.json               200!

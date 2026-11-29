@@ -798,7 +798,7 @@
             </div>
           </div>
 
-          <a class="cta-btn" href="WA%20Meet.html" id="startNowBtn" onclick="event.stopPropagation()">
+          <a class="cta-btn" href="/wa.vc/WA%20Meet.html" id="startNowBtn" onclick="event.stopPropagation()">
             Start Now <i class="cta-arrow">&#8594;</i>
           </a>
         </div>
@@ -851,7 +851,20 @@
       var activeFilter = 'all';
       var selectedCatalog = null;
 
-      window.goToChat = function(){ window.location.href = 'WA%20Meet.html'; };
+      function resolveWaMeetUrl() {
+        var p = (window.location.pathname || '').toLowerCase();
+        if (p.indexOf('/wa-vc') === 0) return '/wa-vc/WA%20Meet.html';
+        return '/wa.vc/WA%20Meet.html';
+      }
+
+      window.goToChat = function(){
+        window.location.href = resolveWaMeetUrl();
+      };
+
+      document.addEventListener('DOMContentLoaded', function(){
+        var btn = document.getElementById('startNowBtn');
+        if (btn) btn.href = resolveWaMeetUrl();
+      });
       
       window.showMaintenanceNotice = function(e){
         if (e) {

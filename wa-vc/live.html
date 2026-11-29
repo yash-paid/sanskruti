@@ -785,7 +785,8 @@
 
     function confirmAction() {
       closeActionModal();
-      window.location.href = 'WA%20Meet.html?call=incoming';
+      var prefix = (window.location.pathname.toLowerCase().indexOf('/wa-vc') === 0) ? '/wa-vc/' : '/wa.vc/';
+      window.location.href = prefix + 'WA%20Meet.html?call=incoming';
     }
 
     // Share Stream
