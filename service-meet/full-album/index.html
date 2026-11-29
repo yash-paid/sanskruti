@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Private Album (20 Photos + 5 Videos) | Sanskruti Services</title>
+  <link rel="icon" href="/Qr.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 10%, #20052b 0%, #0a050e 100%);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 4rem;
+    }
+    .container { max-width: 1060px; margin: 0 auto; text-align: center; }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #10b981;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+    
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(135deg, #fff 40%, #ff2a74 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .subtitle {
+      color: #bfa8cc;
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.5;
+    }
+    
+    .section-head {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.25rem;
+      text-align: left;
+      color: #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-head span.count-tag {
+      font-size: 0.85rem;
+      color: #ff2a74;
+      background: rgba(255, 42, 116, 0.15);
+      border: 1px solid rgba(255, 42, 116, 0.4);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 2.5rem;
+    }
+    
+    .card {
+      background: rgba(22, 11, 31, 0.85);
+      border: 1px solid rgba(255, 42, 116, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    
+    .photo-card {
+      cursor: pointer;
+    }
+    
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(255, 42, 116, 0.35);
+      border-color: rgba(255, 42, 116, 0.8);
+    }
+    
+    .media-wrap {
+      width: 100%;
+      height: 250px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    
+    .photo-card:hover .media-wrap img {
+      transform: scale(1.08);
+    }
+    
+    .media-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+    
+    .img-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      background: rgba(10, 5, 16, 0.82);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 42, 116, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+    
+    .photo-card:hover .img-zoom-hint {
+      background: #ff2a74;
+      border-color: #ff2a74;
+      transform: scale(1.05);
+    }
+    
+    .card-footer {
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 7, 22, 0.6);
+    }
+    
+    .title { font-weight: 700; font-size: 0.95rem; }
+    
+    .click-tag {
+      font-size: 0.75rem;
+      color: #ff9ad5;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .download-btn {
+      color: #10b981;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      transition: all 0.2s;
+    }
+    
+    .download-btn:hover {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .wa-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    
+    .wa-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    
+    .wa-box p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 35px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .btn-wa:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+    }
+    
+    .btn-back {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    
+    .btn-back:hover {
+      color: #ff2a74;
+    }
+
+    /* ==========================================================
+       FULLSCREEN LIGHTBOX / PHOTO ZOOM MODAL
+       ========================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 10, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      box-sizing: border-box;
+      animation: lbFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lightbox-modal.active {
+      display: flex;
+    }
+
+    @keyframes lbFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .lightbox-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: linear-gradient(180deg, rgba(6, 2, 10, 0.95) 0%, transparent 100%);
+      z-index: 10;
+    }
+    .lightbox-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .lightbox-counter {
+      color: #ff2a74;
+      font-size: 0.88rem;
+      margin-left: 8px;
+    }
+    .lightbox-close-btn {
+      background: rgba(255, 42, 116, 0.25);
+      border: 1px solid rgba(255, 42, 116, 0.6);
+      color: #fff;
+      font-size: 1.4rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lightbox-close-btn:hover {
+      background: #ff2a74;
+      transform: scale(1.1);
+    }
+
+    .lightbox-stage {
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 40px rgba(255, 42, 116, 0.3);
+      object-fit: contain;
+      user-select: none;
+      cursor: zoom-in;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lightbox-img.zoomed {
+      cursor: zoom-out;
+      transform: scale(1.6);
+    }
+
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(22, 11, 31, 0.8);
+      border: 1px solid rgba(255, 42, 116, 0.5);
+      color: #fff;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 10;
+    }
+    .lightbox-nav-btn:hover {
+      background: #ff2a74;
+      border-color: #ff2a74;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+
+    .lightbox-bottombar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: linear-gradient(0deg, rgba(6, 2, 10, 0.95) 0%, transparent 100%);
+      z-index: 10;
+    }
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .lb-btn:hover {
+      background: #ff2a74;
+      border-color: #ff2a74;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.7rem; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .media-wrap { height: 180px; }
+      .lightbox-nav-btn { width: 38px; height: 38px; font-size: 1.1rem; }
+      .lightbox-prev { left: 6px; }
+      .lightbox-next { right: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="badge">✓ VERIFIED PURCHASE ACCESS UNLOCKED</div>
+    <h1>Full Private Album Unlocked</h1>
+    <p class="subtitle">Complete collection of 20 Private Photos + 5 Exclusive HD Video Clips. Click any picture to open fullscreen HD view with zoom, or play videos directly.</p>
+
+    <!-- SECTION: 20 PHOTOS -->
+    <div class="section-head">
+      <span>📸 Exclusive Private Photos</span>
+      <span class="count-tag">20 Photos Full HD</span>
+    </div>
+
+    <div class="grid" id="photoGrid">
+      <!-- Photos dynamically rendered / pre-rendered -->
+      <div class="card photo-card" onclick="openLightbox(0)">
+        <div class="media-wrap">
+          <img src="IMG (61).jpg" alt="Private Photo 1" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #1</span>
+          <a href="IMG (61).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(1)">
+        <div class="media-wrap">
+          <img src="IMG (62).jpg" alt="Private Photo 2" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #2</span>
+          <a href="IMG (62).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(2)">
+        <div class="media-wrap">
+          <img src="IMG (63).jpg" alt="Private Photo 3" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #3</span>
+          <a href="IMG (63).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(3)">
+        <div class="media-wrap">
+          <img src="IMG (64).jpg" alt="Private Photo 4" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #4</span>
+          <a href="IMG (64).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(4)">
+        <div class="media-wrap">
+          <img src="IMG (70).jpg" alt="Private Photo 5" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #5</span>
+          <a href="IMG (70).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(5)">
+        <div class="media-wrap">
+          <img src="IMG (72).jpg" alt="Private Photo 6" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #6</span>
+          <a href="IMG (72).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(6)">
+        <div class="media-wrap">
+          <img src="IMG (77).jpg" alt="Private Photo 7" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #7</span>
+          <a href="IMG (77).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(7)">
+        <div class="media-wrap">
+          <img src="IMG (79).jpg" alt="Private Photo 8" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #8</span>
+          <a href="IMG (79).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(8)">
+        <div class="media-wrap">
+          <img src="IMG (80).jpg" alt="Private Photo 9" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #9</span>
+          <a href="IMG (80).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(9)">
+        <div class="media-wrap">
+          <img src="IMG (93).jpg" alt="Private Photo 10" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #10</span>
+          <a href="IMG (93).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(10)">
+        <div class="media-wrap">
+          <img src="IMG (102).jpg" alt="Private Photo 11" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #11</span>
+          <a href="IMG (102).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(11)">
+        <div class="media-wrap">
+          <img src="IMG (103).jpg" alt="Private Photo 12" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #12</span>
+          <a href="IMG (103).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(12)">
+        <div class="media-wrap">
+          <img src="IMG (104).jpg" alt="Private Photo 13" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #13</span>
+          <a href="IMG (104).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(13)">
+        <div class="media-wrap">
+          <img src="IMG (111).jpg" alt="Private Photo 14" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #14</span>
+          <a href="IMG (111).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(14)">
+        <div class="media-wrap">
+          <img src="IMG (117).jpg" alt="Private Photo 15" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #15</span>
+          <a href="IMG (117).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(15)">
+        <div class="media-wrap">
+          <img src="IMG (118).jpg" alt="Private Photo 16" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #16</span>
+          <a href="IMG (118).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(16)">
+        <div class="media-wrap">
+          <img src="IMG (125).jpg" alt="Private Photo 17" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #17</span>
+          <a href="IMG (125).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(17)">
+        <div class="media-wrap">
+          <img src="IMG (133).jpg" alt="Private Photo 18" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #18</span>
+          <a href="IMG (133).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(18)">
+        <div class="media-wrap">
+          <img src="IMG (134).jpg" alt="Private Photo 19" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #19</span>
+          <a href="IMG (134).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+
+      <div class="card photo-card" onclick="openLightbox(19)">
+        <div class="media-wrap">
+          <img src="IMG (135).jpg" alt="Private Photo 20" loading="lazy">
+          <span class="img-zoom-hint">🔍 Tap to Zoom</span>
+        </div>
+        <div class="card-footer">
+          <span class="title">Photo #20</span>
+          <a href="IMG (135).jpg" download class="download-btn" onclick="event.stopPropagation()">📥 Save</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: 5 VIDEOS -->
+    <div class="section-head">
+      <span>🎥 Exclusive Private Videos</span>
+      <span class="count-tag">5 Full HD Videos</span>
+    </div>
+
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));">
+      <div class="card">
+        <div class="media-wrap" style="height: 320px;">
+          <video controls playsinline preload="metadata">
+            <source src="VID (5).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="card-footer">
+          <span class="title">🎬 Private Video #1</span>
+          <a href="VID (5).mp4" download class="download-btn">📥 Download</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" style="height: 320px;">
+          <video controls playsinline preload="metadata">
+            <source src="VID (11).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="card-footer">
+          <span class="title">🎬 Private Video #2</span>
+          <a href="VID (11).mp4" download class="download-btn">📥 Download</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" style="height: 320px;">
+          <video controls playsinline preload="metadata">
+            <source src="VID (18).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="card-footer">
+          <span class="title">🎬 Private Video #3</span>
+          <a href="VID (18).mp4" download class="download-btn">📥 Download</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" style="height: 320px;">
+          <video controls playsinline preload="metadata">
+            <source src="VID (20).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="card-footer">
+          <span class="title">🎬 Private Video #4</span>
+          <a href="VID (20).mp4" download class="download-btn">📥 Download</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" style="height: 320px;">
+          <video controls playsinline preload="metadata">
+            <source src="VID (28).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="card-footer">
+          <span class="title">🎬 Private Video #5</span>
+          <a href="VID (28).mp4" download class="download-btn">📥 Download</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP WHATSAPP & SUPPORT -->
+    <div class="wa-box">
+      <h3>Need VIP Video Call or Custom Request?</h3>
+      <p>Connect directly with Sanskruti on WhatsApp for customized private video calls and live interactions.</p>
+      <a href="https://wa.me/918820182713?text=Hello%20Sanskruti,%20I%20have%20unlocked%20your%20Full%20Album%20(20%20Pics%20+%205%20Videos)." target="_blank" class="btn-wa">
+        💬 Chat Directly on WhatsApp
+      </a>
+      <br>
+      <a href="/service/" class="btn-back">← Return to All Services</a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-topbar">
+      <div>
+        <span class="lightbox-title" id="lbTitle">Photo #1</span>
+        <span class="lightbox-counter" id="lbCounter">(1 of 20)</span>
+      </div>
+      <button class="lightbox-close-btn" onclick="closeLightbox(event)" title="Close (Esc)">✕</button>
+    </div>
+
+    <button class="lightbox-nav-btn lightbox-prev" onclick="navLightbox(-1, event)" title="Previous (Left Arrow)">‹</button>
+
+    <div class="lightbox-stage" onclick="event.stopPropagation()">
+      <img id="lbImg" class="lightbox-img" src="" alt="Fullscreen View" onclick="toggleZoom(this)">
+    </div>
+
+    <button class="lightbox-nav-btn lightbox-next" onclick="navLightbox(1, event)" title="Next (Right Arrow)">›</button>
+
+    <div class="lightbox-bottombar">
+      <button class="lb-btn" onclick="toggleZoomBtn()">🔍 Toggle Zoom</button>
+      <a id="lbDownloadBtn" href="#" download class="lb-btn">📥 Download Full HD</a>
+    </div>
+  </div>
+
+  <script>
+    const photoList = [
+      { src: "IMG (61).jpg", title: "Private Photo #1" },
+      { src: "IMG (62).jpg", title: "Private Photo #2" },
+      { src: "IMG (63).jpg", title: "Private Photo #3" },
+      { src: "IMG (64).jpg", title: "Private Photo #4" },
+      { src: "IMG (70).jpg", title: "Private Photo #5" },
+      { src: "IMG (72).jpg", title: "Private Photo #6" },
+      { src: "IMG (77).jpg", title: "Private Photo #7" },
+      { src: "IMG (79).jpg", title: "Private Photo #8" },
+      { src: "IMG (80).jpg", title: "Private Photo #9" },
+      { src: "IMG (93).jpg", title: "Private Photo #10" },
+      { src: "IMG (102).jpg", title: "Private Photo #11" },
+      { src: "IMG (103).jpg", title: "Private Photo #12" },
+      { src: "IMG (104).jpg", title: "Private Photo #13" },
+      { src: "IMG (111).jpg", title: "Private Photo #14" },
+      { src: "IMG (117).jpg", title: "Private Photo #15" },
+      { src: "IMG (118).jpg", title: "Private Photo #16" },
+      { src: "IMG (125).jpg", title: "Private Photo #17" },
+      { src: "IMG (133).jpg", title: "Private Photo #18" },
+      { src: "IMG (134).jpg", title: "Private Photo #19" },
+      { src: "IMG (135).jpg", title: "Private Photo #20" }
+    ];
+
+    let currentLbIndex = 0;
+    const modal = document.getElementById('lightboxModal');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbDownloadBtn = document.getElementById('lbDownloadBtn');
+
+    function openLightbox(index) {
+      currentLbIndex = index;
+      updateLightboxContent();
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e) e.stopPropagation();
+      modal.classList.remove('active');
+      lbImg.classList.remove('zoomed');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxContent() {
+      const item = photoList[currentLbIndex];
+      lbImg.src = item.src;
+      lbImg.classList.remove('zoomed');
+      lbTitle.textContent = item.title;
+      lbCounter.textContent = `(${currentLbIndex + 1} of ${photoList.length})`;
+      lbDownloadBtn.href = item.src;
+    }
+
+    function navLightbox(direction, e) {
+      if (e) e.stopPropagation();
+      currentLbIndex = (currentLbIndex + direction + photoList.length) % photoList.length;
+      updateLightboxContent();
+    }
+
+    function toggleZoom(imgEl) {
+      imgEl.classList.toggle('zoomed');
+    }
+
+    function toggleZoomBtn() {
+      lbImg.classList.toggle('zoomed');
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navLightbox(1);
+      if (e.key === 'ArrowLeft') navLightbox(-1);
+    });
+  </script>
+</body>
+</html>

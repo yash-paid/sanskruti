@@ -813,6 +813,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
       const statusParam = (urlParams.get('status') || '').toLowerCase();
+      const itemParam = (urlParams.get('item') || '').toLowerCase();
       const txnid = urlParams.get('txnid') || '';
       const token = urlParams.get('token') || '';
       const amount = urlParams.get('amount') || '';
@@ -867,19 +868,26 @@
           'service-pic-5': '/service/5%20photos/',
           'service-pic-10': '/service/10%20photos/',
           'service-combo-1': '/service/5%20photos%20plus%203%20videos/',
-          'service-vid-5': '/service/5%20videos/'
+          'service-vid-5': '/service/5%20videos/',
+          'service-album-full': '/service/full-album/'
         };
 
-        // Fallback by amount
+        // Fallback by amount or itemParam
+        const isFullAlbum = (itemParam === 'service-album-full' || (!itemParam.includes('vc') && amount === '199'));
         let mediaFolderUrl = '/service/5%20photos/';
-        if (amount === '100') mediaFolderUrl = '/service/10%20photos/';
+        if (isFullAlbum) mediaFolderUrl = '/service/full-album/';
+        else if (amount === '100') mediaFolderUrl = '/service/10%20photos/';
         else if (amount === '120') mediaFolderUrl = '/service/5%20photos%20plus%203%20videos/';
         else if (amount === '150') mediaFolderUrl = '/service/5%20videos/';
         else if (amount === '1' || amount === '60') mediaFolderUrl = '/service/5%20photos/';
 
+        const defaultBtnLabel = isFullAlbum
+          ? '🔥 View & Download Full Album (20 Photos + 5 Videos) →'
+          : '📥 View & Download Your Photos / Videos Now →';
+
         actionButtons.innerHTML = `
           <a id="btnMediaAccess" href="${mediaFolderUrl}" class="btn-whatsapp-action" style="background: linear-gradient(135deg, #ff2a74, #8a2be2); box-shadow: 0 4px 18px rgba(255, 42, 116, 0.45); margin-bottom: 0.6rem;">
-            📥 View & Download Your Photos / Videos Now →
+            ${defaultBtnLabel}
           </a>
           <a href="https://wa.me/918820182713?text=${initialWaText}" target="_blank" class="btn-whatsapp-action">
             💬 Activate / Chat on WhatsApp
@@ -903,9 +911,12 @@
           if (waBtn) {
             waBtn.href = `https://wa.me/918820182713?text=${upgradeWaText}`;
           }
+        } else if (isFullAlbum) {
+          heading.textContent = 'Full Album Unlocked! 🎉';
+          desc.textContent = 'Aapka Full Private Album (20 Photos + 5 HD Videos) unlock ho gaya hai! Neeche diye gaye button par click karke sabhi exclusive photos & videos dekhein aur download karein.';
         } else {
           let vcType = null;
-          if (amount === '199') vcType = '10';
+          if (amount === '199' && itemParam === 'service-vc-10') vcType = '10';
           else if (amount === '300') vcType = '30';
           else if (amount === '400') vcType = '60';
 
@@ -948,13 +959,23 @@
                   valPackagePrice.textContent = '₹' + boughtItem.price;
 
                   // Update direct folder link if item is in FOLDER_MAP
-                  if (FOLDER_MAP[boughtItem.id]) {
+                  if (boughtItem.id === 'service-album-full') {
+                    closeVcUpgradeModal();
+                    heading.textContent = 'Full Album Unlocked! 🎉';
+                    desc.textContent = 'Aapka Full Private Album (20 Photos + 5 HD Videos) verify ho gaya hai! Niche button par click karke dekhein aur download karein.';
+                    const mediaBtn = document.getElementById('btnMediaAccess');
+                    if (mediaBtn) {
+                      mediaBtn.href = '/service/full-album/';
+                      mediaBtn.innerHTML = '🔥 View & Download Full Album (20 Photos + 5 Videos) →';
+                      mediaBtn.style.display = 'inline-flex';
+                    }
+                  } else if (FOLDER_MAP[boughtItem.id]) {
                     const mediaBtn = document.getElementById('btnMediaAccess');
                     if (mediaBtn) {
                       mediaBtn.href = FOLDER_MAP[boughtItem.id];
                       mediaBtn.style.display = 'inline-flex';
                     }
-                  } else if (boughtItem.id && !boughtItem.id.includes('pic') && !boughtItem.id.includes('combo') && !boughtItem.id.includes('vid')) {
+                  } else if (boughtItem.id && !boughtItem.id.includes('pic') && !boughtItem.id.includes('combo') && !boughtItem.id.includes('vid') && !boughtItem.id.includes('album')) {
                     // Call or chat service - WhatsApp is primary
                     const mediaBtn = document.getElementById('btnMediaAccess');
                     if (mediaBtn) mediaBtn.style.display = 'none';
@@ -966,10 +987,16 @@
                     heading.textContent = 'VIP Upgrade Unlocked! 🎉';
                     desc.textContent = 'Aapka Video Call VIP Upgrade (Full Face, Body Show, Audio & Extra Time) verify ho gaya hai! Neeche WhatsApp par connect karke VIP call start karein.';
                   } else if (boughtItem.id === 'service-vc-10') {
+                    const mediaBtn = document.getElementById('btnMediaAccess');
+                    if (mediaBtn) mediaBtn.style.display = 'none';
                     setupVcUpgrade('10');
                   } else if (boughtItem.id === 'service-vc-30') {
+                    const mediaBtn = document.getElementById('btnMediaAccess');
+                    if (mediaBtn) mediaBtn.style.display = 'none';
                     setupVcUpgrade('30');
                   } else if (boughtItem.id === 'service-vc-60') {
+                    const mediaBtn = document.getElementById('btnMediaAccess');
+                    if (mediaBtn) mediaBtn.style.display = 'none';
                     setupVcUpgrade('60');
                   }
                 }

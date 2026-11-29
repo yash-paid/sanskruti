@@ -72,7 +72,8 @@ exports.handler = async (event, context) => {
     if (targetCategory === 'service') {
       const base = `${config.siteUrl}/service/payment-status.html`;
       if (status === 'success') {
-        return `${base}?status=success&txnid=${encodeURIComponent(txnid)}&token=${encodeURIComponent(token)}&amount=${encodeURIComponent(amount)}&mihpayid=${encodeURIComponent(mihpayid)}`;
+        const itemParam = itemsPurchased && itemsPurchased[0] && itemsPurchased[0].id ? `&item=${encodeURIComponent(itemsPurchased[0].id)}` : '';
+        return `${base}?status=success&txnid=${encodeURIComponent(txnid)}&token=${encodeURIComponent(token)}&amount=${encodeURIComponent(amount)}&mihpayid=${encodeURIComponent(mihpayid)}${itemParam}`;
       } else if (status === 'cancelled') {
         return `${base}?status=cancelled&txnid=${encodeURIComponent(txnid)}&msg=${encodeURIComponent(errorMsg)}`;
       } else if (status === 'failed') {

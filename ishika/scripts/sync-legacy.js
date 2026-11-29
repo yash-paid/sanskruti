@@ -23,6 +23,7 @@ if (!fs.existsSync(publicDir)) {
 // 1. Copy folders
 const syncList = [
   { src: path.join(rootDir, 'service-meet'), dest: path.join(publicDir, 'service-meet') },
+  { src: path.join(rootDir, 'service-meet', 'full-album'), dest: path.join(publicDir, 'full-album') },
   { src: path.join(rootDir, 'meeting'), dest: path.join(publicDir, 'meeting') },
   { src: path.join(rootDir, 'wa-vc'), dest: path.join(publicDir, 'wa-vc') },
   { src: path.join(rootDir, 'PS'), dest: path.join(publicDir, 'ps') },
@@ -82,6 +83,12 @@ const redirectsContent = `# ====================================================
 /assets/*                                 /connect/assets/:splat                    200!
 
 # 3. SERVICE PLATFORM
+/full-album                               /service-meet/full-album/                 301
+/full-album/                              /service-meet/full-album/index.html       200!
+/full-album/*                             /service-meet/full-album/:splat           200!
+/service/full-album                       /service-meet/full-album/                 301
+/service/full-album/                      /service-meet/full-album/index.html       200!
+/service/full-album/*                     /service-meet/full-album/:splat           200!
 /service/payment-status.html              /service-meet/payment-status.html         200!
 /service/payment-status                   /service-meet/payment-status.html         200!
 /service/payment_status.html              /service-meet/payment-status.html         200!

@@ -28,6 +28,12 @@
 /assets/*                                 /connect/assets/:splat                    200!
 
 # 3. SERVICE PLATFORM
+/full-album                               /service-meet/full-album/                 301
+/full-album/                              /service-meet/full-album/index.html       200!
+/full-album/*                             /service-meet/full-album/:splat           200!
+/service/full-album                       /service-meet/full-album/                 301
+/service/full-album/                      /service-meet/full-album/index.html       200!
+/service/full-album/*                     /service-meet/full-album/:splat           200!
 /service/payment-status.html              /service-meet/payment-status.html         200!
 /service/payment-status                   /service-meet/payment-status.html         200!
 /service/payment_status.html              /service-meet/payment-status.html         200!
