@@ -100,10 +100,60 @@ function postComment() {
   commentList.insertBefore(newComment, commentList.firstChild);
 
   commentBox.value = "";
+
+  const loadMoreBtn = document.querySelector('.load-more-btn');
+  if (loadMoreBtn) {
+    const total = document.querySelectorAll('#commentList .comment').length;
+    const hidden = Array.from(document.querySelectorAll('#commentList .comment-extra')).filter(
+      el => window.getComputedStyle(el).display === 'none' || el.style.display === 'none'
+    ).length;
+    const visible = total - hidden;
+    if (hidden > 0) {
+      loadMoreBtn.textContent = `⬇️ Load more comments (Showing ${visible} of ${total})`;
+    }
+  }
+}
+
+function loadMoreReviews() {
+  const hiddenComments = Array.from(document.querySelectorAll('#commentList .comment-extra')).filter(
+    el => window.getComputedStyle(el).display === 'none' || el.style.display === 'none'
+  );
+  const loadMoreBtn = document.querySelector('.load-more-btn');
+  const allComments = document.querySelectorAll('#commentList .comment');
+  const total = allComments.length;
+
+  if (hiddenComments.length === 0) {
+    if (loadMoreBtn) {
+      loadMoreBtn.textContent = `✓ All ${total} Verified Reviews Loaded`;
+      loadMoreBtn.style.opacity = '0.7';
+      loadMoreBtn.style.cursor = 'default';
+    }
+    return;
+  }
+
+  // Reveal next 15 comments
+  const batchSize = 15;
+  const toShow = hiddenComments.slice(0, batchSize);
+  toShow.forEach(el => {
+    el.style.display = 'flex';
+  });
+
+  const remaining = hiddenComments.length - toShow.length;
+  const currentVisible = total - remaining;
+
+  if (loadMoreBtn) {
+    if (remaining > 0) {
+      loadMoreBtn.textContent = `⬇️ Load more comments (Showing ${currentVisible} of ${total})`;
+    } else {
+      loadMoreBtn.textContent = `✓ All ${total} Verified Reviews Loaded`;
+      loadMoreBtn.style.opacity = '0.7';
+      loadMoreBtn.style.cursor = 'default';
+    }
+  }
 }
 
 function fakeLoadMore() {
-  alert("Unable to load more reviews now. Server is currently experiencing high latency.");
+  loadMoreReviews();
 }
 
 function toggleDropdown(event) {
