@@ -10,7 +10,7 @@ export default function OrderConfirmationPage() {
   const order = orders.find((o) => o.orderId === orderId) || orders[0] || {
     orderId: orderId || 'SKT-882018',
     date: new Date().toISOString(),
-    customer: { name: 'Valued Customer', phone: '8820182713', email: 'customer@gmail.com' },
+    customer: { name: 'Valued Customer', phone: '8602688407', email: 'customer@gmail.com' },
     items: [],
     total: 147,
     status: 'Completed (Verified)',
@@ -116,7 +116,7 @@ export default function OrderConfirmationPage() {
             </div>
           </div>
           <a
-            href={`https://wa.me/918820182713?text=Hello%20Sanskruti%20Store%2C%20I%20have%20an%20inquiry%20regarding%20my%20Order%20${order.orderId}`}
+            href={`https://wa.me/918602688407?text=Hello%20Sanskruti%20Store%2C%20I%20have%20an%20inquiry%20regarding%20my%20Order%20${order.orderId}`}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-full whitespace-nowrap shadow-sm transition-colors"

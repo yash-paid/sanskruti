@@ -45,7 +45,7 @@ export default function ContactPage() {
             
             {/* WhatsApp Card */}
             <a
-              href="https://wa.me/918820182713?text=Hello%20Sanskruti%20Store%2C%20I%20need%20assistance%20with%20my%20digital%20order"
+              href="https://wa.me/918602688407?text=Hello%20Sanskruti%20Store%2C%20I%20need%20assistance%20with%20my%20digital%20order"
               target="_blank"
               rel="noopener noreferrer"
               className="p-6 rounded-3xl bg-emerald-50 border border-emerald-100 flex items-start gap-4 hover:shadow-md transition-all group block"
@@ -56,7 +56,7 @@ export default function ContactPage() {
               <div className="space-y-1">
                 <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Fastest Support</span>
                 <h3 className="text-base font-black text-gray-900">WhatsApp Support</h3>
-                <p className="text-xs text-gray-600 font-semibold">+91 88201 82713</p>
+                <p className="text-xs text-gray-600 font-semibold">+91 86026 88407</p>
                 <p className="text-[11px] text-gray-500">Average response time: Under 10 minutes</p>
               </div>
             </a>

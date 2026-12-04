@@ -64,7 +64,7 @@ const POLICY_DATA = {
       },
       {
         heading: 'How to Request Assistance',
-        content: 'To request support or report an issue with your download, contact us on WhatsApp (+91 88201 82713) or email support@sanskrutiservice.in with your Order ID and screenshot. Our team will resolve it within a few hours.'
+        content: 'To request support or report an issue with your download, contact us on WhatsApp (+91 86026 88407) or email support@sanskrutiservice.in with your Order ID and screenshot. Our team will resolve it within a few hours.'
       }
     ]
   },

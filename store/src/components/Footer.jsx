@@ -102,7 +102,7 @@ export default function Footer() {
                 Follow Sanskruti Store for new products, reels bundles, exclusive deals and digital product updates.
               </p>
               <a
-                href="https://wa.me/918820182713?text=Hello%20Sanskruti%20Store%2C%20I%20want%20to%20join%20the%20updates%20channel"
+                href="https://wa.me/918602688407?text=Hello%20Sanskruti%20Store%2C%20I%20want%20to%20join%20the%20updates%20channel"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25d366] hover:bg-[#20ba59] text-white text-[11px] font-bold px-4 py-2 rounded-full transition-all shadow-sm"
